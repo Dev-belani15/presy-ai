@@ -1,0 +1,31 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(ollama list *)",
+      "Bash(curl -s http://127.0.0.1:11434/api/tags)",
+      "Bash(npm --version)",
+      "Bash(python -c \"import sys; sys.path.insert\\(0, 'localchat'\\); from backend import main, database, rag, ollama_client; print\\('Imports successful!'\\)\")",
+      "Bash(python -c \"import os; os.environ['ANONYMIZED_TELEMETRY'] = 'False'; import sys; sys.path.insert\\(0, 'localchat'\\); from backend import rag; print\\('RAG imported cleanly!'\\)\")",
+      "Bash(python -c \"import logging; logging.getLogger\\('chromadb.telemetry.posthog'\\).setLevel\\(logging.CRITICAL\\); import sys; sys.path.insert\\(0, 'localchat'\\); from backend import rag\")",
+      "Bash(python -c \"import chromadb; import inspect; print\\(inspect.getfile\\(chromadb\\)\\)\")",
+      "Bash(python -c 'try: *)",
+      "Bash(python -c 'import sys *)",
+      "Bash(python -c 'import chromadb.telemetry.product.posthog as ph *)",
+      "Bash(npm run *)",
+      "Bash(python -c \"import sys; sys.path.insert\\(0, 'localchat'\\); from backend import ollama_client; print\\('Available:', ollama_client.check_ollama_available\\(\\)\\); print\\('Models:', ollama_client.list_local_models\\(\\)\\); print\\('Default:', ollama_client.get_default_model\\(\\)\\)\")",
+      "Bash(python -c \"import sys; sys.path.insert\\(0, 'localchat'\\); from backend import ollama_client; gen = ollama_client.chat_stream\\([{'role': 'user', 'content': 'Say hi in 3 words'}]\\); print\\(''.join\\(list\\(gen\\)\\)\\)\")",
+      "Bash(tasklist)",
+      "Bash(findstr /i \"ollama python\")",
+      "Bash(npm --prefix localchat/frontend run build)",
+      "Bash(python localchat/generate_icon.py)",
+      "Bash(python -c \"import sys; sys.path.insert\\(0, 'localchat'\\); from backend import main, database, rag, ollama_client; print\\('All backend modules loaded cleanly without errors!'\\)\")",
+      "Bash(python -c \"import sys; sys.path.insert\\(0, 'localchat'\\); from fastapi.testclient import TestClient; from backend.main import app; client = TestClient\\(app\\); h = client.get\\('/api/health'\\); print\\('Health:', h.json\\(\\)\\); m = client.get\\('/api/models'\\); print\\('Models:', m.json\\(\\)\\); conv = client.post\\('/api/conversations'\\); print\\('Conv created:', conv.json\\(\\)\\); msgs = client.get\\(f'/api/conversations/{conv.json\\(\\)[\\\\\"id\\\\\"]}/messages'\\); print\\('Messages:', msgs.json\\(\\)\\); del_conv = client.delete\\(f'/api/conversations/{conv.json\\(\\)[\\\\\"id\\\\\"]}'\\); print\\('Conv deleted:', del_conv.json\\(\\)\\)\")",
+      "Bash(python -c \"import sys; sys.path.insert\\(0, 'localchat'\\); from backend import database as db; print\\('Conversations:', db.list_conversations\\(\\)\\)\")",
+      "Bash(python -m py_compile localchat/run_app.pyw localchat/generate_icon.py localchat/backend/main.py localchat/backend/ollama_client.py localchat/backend/rag.py localchat/backend/database.py)",
+      "Bash(python -c \"import sys; sys.path.insert\\(0, 'localchat'\\); from fastapi.testclient import TestClient; from backend.main import app; client = TestClient\\(app\\); conv = client.post\\('/api/conversations'\\).json\\(\\); print\\('Created conv:', conv['id']\\); resp = client.post\\('/api/chat', data={'conversation_id': conv['id'], 'message': 'Reply with OK'}, stream=True\\); print\\('Status code:', resp.status_code\\); lines = resp.iter_lines\\(\\); first_few = [next\\(lines\\) for _ in range\\(6\\)]; print\\('Stream sample:', first_few\\); client.delete\\(f'/api/conversations/{conv[\\\\\"id\\\\\"]}'\\); print\\('Cleaned up!'\\)\")",
+      "Bash(python -c 'import sys; sys.path.insert\\(0, '\\\\''localchat'\\\\''\\); from fastapi.testclient import TestClient; from backend.main import app; client = TestClient\\(app\\); conv = client.post\\('\\\\''/api/conversations'\\\\''\\).json\\(\\); print\\('\\\\''Created conv:'\\\\'', conv['\\\\''id'\\\\'']\\); *)",
+      "Bash(python -c ' *)",
+      "Bash(powershell -ExecutionPolicy Bypass -File \"localchat/create_desktop_shortcut.ps1\")"
+    ]
+  }
+}
