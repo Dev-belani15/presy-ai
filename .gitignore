@@ -1,0 +1,30 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+*.egg-info/
+
+# Node
+node_modules/
+dist/
+.npm/
+
+# Local data — never commit chats, vector stores or databases
+*.db
+*.sqlite3
+localchat/backend/chat.db
+localchat/backend/chroma_store/
+chroma_store/
+
+# Local tool settings
+.claude/settings.local.json
+
+# OS / editor
+.DS_Store
+.idea/
+.vscode/
+*.log
+.env
+.env.*
+!.env.example
