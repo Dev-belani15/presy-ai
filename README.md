@@ -1,4 +1,4 @@
-# Presy AI — 100% Offline Multimodal AI Assistant
+# PRESY AI — Local Multimodal AI Assistant
 
 ![Python](https://img.shields.io/badge/Python-3.12-3776AB?logo=python&logoColor=white)
 ![FastAPI](https://img.shields.io/badge/FastAPI-009688?logo=fastapi&logoColor=white)
@@ -7,7 +7,7 @@
 ![Offline](https://img.shields.io/badge/100%25-Offline-success)
 ![Privacy](https://img.shields.io/badge/Privacy-No%20Cloud-blue)
 
-**Presy AI** is a fully offline AI assistant that runs on your own machine through [Ollama](https://ollama.com) — no cloud API, no API keys, and no internet needed once set up. Type normally, or attach a PDF or image: PDFs are indexed for search across the whole conversation, and images are analysed directly by the vision model.
+**PRESY AI** is a local-first AI assistant that runs on your own machine through [Ollama](https://ollama.com) — no cloud API or API keys are required after the runtime and models have been downloaded. Type normally, or attach a PDF or image: PDFs are indexed for search across the whole conversation, and images are analysed directly by the vision model.
 
 Sized for a 6 GB laptop GPU (RTX 4050) using `qwen2.5vl:7b`. If you hit VRAM limits, switch to the smaller `qwen2.5vl:3b` — just change `DEFAULT_MODEL` in `localchat/backend/ollama_client.py`, no other code changes needed.
 
@@ -20,6 +20,13 @@ Sized for a 6 GB laptop GPU (RTX 4050) using `qwen2.5vl:7b`. If you hit VRAM lim
 - **Knowledge Base Inspector** — view all indexed files and vector-chunk statistics for a chat thread
 - **Multiple conversations** — each thread has its own isolated memory and ChromaDB collection
 - **Desktop app mode** — launches as a standalone window (no browser address bar, no terminal windows) and shuts down cleanly when closed
+
+## Architecture
+
+1. The desktop or browser UI sends a chat or document request to the local FastAPI backend.
+2. Documents and images are processed into local searchable content; relevant chunks are retrieved from ChromaDB.
+3. Ollama runs the selected model on the user's computer, returning a grounded response to the UI.
+4. SQLite stores conversation history locally. No cloud AI provider is required.
 
 ## Prerequisites
 
@@ -69,7 +76,9 @@ localchat/
 
 ## Privacy
 
-Everything runs locally. Chats, documents and embeddings never leave your machine. Local databases and vector stores are excluded from version control via `.gitignore`.
+The documented local workflow uses a loopback backend and an on-device Ollama model. Conversation logs, documents and embeddings are stored locally. Keep SQLite files, vector stores and uploaded documents outside version control; `.gitignore` excludes local databases and vector stores. No provider API keys are needed for this local workflow. Download required models before going offline.
+
+This project is a development application. Back up personal data before clearing local storage, and do not expose the local API to untrusted networks without an appropriate security review.
 
 ## Author
 
