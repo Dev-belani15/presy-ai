@@ -40,3 +40,11 @@ chroma_store/
 *.sqlite3-wal
 *.sqlite3-shm
 *.sqlite3-journal
+
+# Private key and signing material — keep outside source control
+*.pem
+*.key
+*.p12
+*.pfx
+*.jks
+*.keystore
