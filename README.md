@@ -1,5 +1,7 @@
 # PRESY AI — Local Multimodal AI Assistant
 
+[![Build and checks](https://github.com/Dev-belani15/presy-ai/actions/workflows/ci.yml/badge.svg)](https://github.com/Dev-belani15/presy-ai/actions/workflows/ci.yml)
+
 ![Python](https://img.shields.io/badge/Python-3.12-3776AB?logo=python&logoColor=white)
 ![FastAPI](https://img.shields.io/badge/FastAPI-009688?logo=fastapi&logoColor=white)
 ![React](https://img.shields.io/badge/React-61DAFB?logo=react&logoColor=black)
@@ -87,3 +89,7 @@ Built by [Dev Belani](https://github.com/Dev-belani15).
 ## License
 
 This project is licensed under the MIT License — see the [LICENSE](LICENSE) file for details.
+
+## Project guidelines
+
+[Contributing](CONTRIBUTING.md) · [Security policy](SECURITY.md)
